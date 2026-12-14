@@ -36,6 +36,12 @@ def get_status(repo_path="."):
         res["output"] = "Working Tree Clean"
     return res
 
+def get_recent_commits(count, repo_path="."):
+    res = run_git("log", f"-n{count}", "--oneline", repo_path=repo_path)
+    if not res["ok"]:
+        res["output"] = "This repository does not have any commits"
+    return res
+
 if __name__ == "__main__":
     while True: 
         if is_git_repo() == True:
@@ -44,6 +50,8 @@ if __name__ == "__main__":
             print(f"Branch: {branch_res['output']}")
             status_res = get_status()
             print(f"Status: {status_res['output']}")
+            commits_res = get_recent_commits(3)
+            print(f"Recent commits: {commits_res['output']}")
         else:
             print("Git is not working!")
             break
@@ -57,4 +65,4 @@ if __name__ == "__main__":
         if res["ok"]:
             print(res["output"])
         else:  
-            print("Error:", res["error"])  
+            print("Error:", res["error"])
