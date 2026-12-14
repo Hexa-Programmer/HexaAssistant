@@ -17,8 +17,36 @@ def run_git(*args , repo_path="."):
     except subprocess.TimeoutExpired:
         return {"ok": False, "output": "", "error": "Git command timed out"}
 
+def is_git_repo(repo_path="."):
+    res = run_git("rev-parse", "--is-inside-work-tree", repo_path=repo_path)
+    if res["ok"] and res["output"] == "true":
+        return True
+    else:
+        return False
+
+def get_branch(repo_path="."):
+    res = run_git("branch", "--show-current", repo_path=repo_path)
+    if res["ok"] and not res["output"]:
+        res["output"] = "HEAD"
+    return res
+
+def get_status(repo_path="."):
+    res = run_git("status", "--short", repo_path=repo_path)
+    if res["ok"] and not res["output"]:
+        res["output"] = "Working Tree Clean"
+    return res
+
 if __name__ == "__main__":
-    while True:    
+    while True: 
+        if is_git_repo() == True:
+            print("Git is working!")
+            branch_res = get_branch()
+            print(f"Branch: {branch_res['output']}")
+            status_res = get_status()
+            print(f"Status: {status_res['output']}")
+        else:
+            print("Git is not working!")
+            break
         raw_cmd = input("git -->   ", ).strip()
         if not raw_cmd:
             continue
