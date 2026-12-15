@@ -13,6 +13,11 @@ An Assistant for managing your projects on git!
 - Access of any path on the host machine
 
 ---
+## How to install:
+Just run `pip install git+https://github.com/Hexa-Programmer/HexaAssistant.git@v1.0.0`
+
+Once installed, simply run `hexa-assistant` in whatever directory you want to use HexaAssistant!
+
 ## AI Usage Discretion:
 I only used AI for undrstanding the logic behind NLP and for minor deubgging, rest of the code is handwritten.
 
