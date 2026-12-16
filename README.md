@@ -14,9 +14,28 @@ An Assistant for managing your projects on git!
 
 ---
 ## How to install:
-Just run `pip install git+https://github.com/Hexa-Programmer/HexaAssistant.git@v1.0.0`
+### Option 1: Pre-built Binaries
+- Download the binary for your os (`hexa-assistant-macos` or `hexa-assistant-linux`) from the https://github.com/Hexa-Programmer/HexaAssistant/releases page.
+- Move it into your target Git repository folder, and run it:
 
-Once installed, simply run `hexa-assistant` in whatever directory you want to use HexaAssistant!
+macOS:
+```bash
+chmod +x hexa-assistant-macos
+./hexa-assistant-macos
+```
+Linux:
+```bash
+chmod +x hexa-assistant-linux
+./hexa-assistant-linux
+```
+
+### Option2  Run from Source:
+```bash
+git clone [https://github.com/Hexa-Programmer/HexaAssistant.git](https://github.com/Hexa-Programmer/HexaAssistant.git)
+cd HexaAssistant
+pip install .
+hexa-assistant
+```
 
 ## AI Usage Discretion:
 I only used AI for undrstanding the logic behind NLP and for minor deubgging, rest of the code is handwritten.
