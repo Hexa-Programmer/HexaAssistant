@@ -1,6 +1,6 @@
 import curses
 from curses.textpad import Textbox, rectangle
-from ascii import get_banner
+from ascii_art.hexa_assistant_ascii import get_banner
 
 def draw_ascii(stdscr, ascii_str, start_y=1, start_x=2, attr=curses.A_NORMAL):
     max_y, max_x = stdscr.getmaxyx()
