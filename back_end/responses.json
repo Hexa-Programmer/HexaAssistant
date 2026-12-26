@@ -1,0 +1,25 @@
+{"commits": [
+    "Here's what you've been working on lately:",
+    "Here's what you've been cooking up recently:",
+    "Pulled up the recent commits you've made:",
+    "Certainly! Here you go:",
+    "Here are your amazing contributions to this project:"
+],
+"status_clean": [
+    "All clean!",
+    "The tree is spotless!",
+    "No changes left to commit!"
+],
+"status_unclean":[
+    "A few commits left to make:",
+    "You're almost done! Just quickly commit the following files:",
+    "Still a few files left to commit :("
+],
+"branch":[
+    "You're currently on:",
+    "Active Branch:"
+],
+"summary":[
+    "Sure! Here's a summary:",
+    "Certainly! Here's an overview of everything:"
+]}
