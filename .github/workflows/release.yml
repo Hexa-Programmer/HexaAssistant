@@ -38,13 +38,14 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          pip install pyinstaller pyfiglet
 
       - name: Build binary
         run: >
           pyinstaller --onefile --name hexa-assistant
           --add-data "back_end/responses.json:back_end"
           --add-data "front_end/ascii_art:front_end/ascii_art"
+          --collect-data pyfiglet
           main.py
 
       - name: Smoke test
