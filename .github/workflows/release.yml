@@ -41,10 +41,14 @@ jobs:
           pip install pyinstaller
 
       - name: Build binary
-        run: pyinstaller --onefile --name hexa-assistant main.py
+        run: >
+          pyinstaller --onefile --name hexa-assistant
+          --add-data "back_end/responses.json:back_end"
+          --add-data "front_end/ascii_art:front_end/ascii_art"
+          main.py
 
       - name: Smoke test
-        run: printf "/help\n/exit\n" | ./dist/hexa-assistant
+        run: printf "2\n/help\n/exit\n" | ./dist/hexa-assistant
 
       - name: Stage asset
         run: |
