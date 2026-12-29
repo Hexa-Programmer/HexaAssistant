@@ -21,6 +21,13 @@ def draw_ascii(stdscr, ascii_str, start_y=1, start_x=2, attr=curses.A_NORMAL):
             stdscr.addstr(y, start_x, safe_line, attr)
 
 def main(stdscr):
+    curses.start_color()
+    curses.use_default_colors()
+    curses.init_pair(1, curses.COLOR_WHITE, -1)
+    curses.init_pair(2, curses.COLOR_GREEN, -1)
+    curses.init_pair(3, 208, -1)
+    curses.init_pair(4, curses.COLOR_CYAN, -1)
+    curses.init_pair(5, curses.COLOR_MAGENTA, -1)
     curses.curs_set(0)
     stdscr.nodelay(True)
     stdscr.timeout(500)
@@ -40,10 +47,8 @@ def main(stdscr):
     while True:
         stdscr.erase()
         banner = get_banner("HexaAssistant", font="slant")
-        draw_ascii(stdscr, banner, start_y=1, start_x=2, attr=curses.A_BOLD)
-        text = "Press Shift + Q to quit"
+        draw_ascii(stdscr, banner, start_y=1, start_x=2, attr=curses.color_pair(1) | curses.A_BOLD)
         height, width = stdscr.getmaxyx()
-        stdscr.addstr(2, width - len(text) - 5, text)
         title = "Ask any questions related to your project!"
         line_length = width - len(title)
         left = line_length//2
@@ -55,12 +60,16 @@ def main(stdscr):
         start_x_g = 3
         start_y_g = 7 + ((height - 4) - 7 - git_icon_height) // 2 + 3
         if start_y_g >= 7 and start_y_g + git_icon_height < height - 4:
-            draw_ascii(stdscr, git_icon, start_y_g, start_x_g, curses.A_DIM)
+            draw_ascii(stdscr, git_icon, start_y_g, start_x_g, curses.color_pair(3) | curses.A_DIM)
         if start_y >= 7 and start_y + icon_height < height - 4:
-            draw_ascii(stdscr, icon, start_y, start_x, curses.A_DIM)
+            draw_ascii(stdscr, icon, start_y, start_x, curses.color_pair(2) | curses.A_DIM)
         top_y = 8
         max_width = max(0, start_x - 3)
         for sender, dialogue in history:
+            if sender == "User":
+                color = curses.color_pair(4)
+            else:
+                color = curses.color_pair(5)
             for idx, line in enumerate(dialogue.splitlines()):
                 if top_y >= height - 4:
                     break
@@ -69,7 +78,7 @@ def main(stdscr):
                 else:
                     row_text = f"  {line}"
                 safe_line = row_text[:max_width]
-                stdscr.addstr(top_y, width//2- 20, safe_line)
+                stdscr.addstr(top_y, width//2- 20, safe_line, color)
                 top_y += 1
 
         stdscr.box()
