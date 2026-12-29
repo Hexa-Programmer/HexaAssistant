@@ -6,6 +6,7 @@ An Assistant for managing your projects on git!
 ## Features:
 - Uses NLP Processing
 - Uses subprocess to run the commands
+- Supports both script and tui front end in curses!
 
 ---
 ## Potential Future Additions:
