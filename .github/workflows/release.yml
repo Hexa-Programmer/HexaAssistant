@@ -45,7 +45,7 @@ jobs:
           pyinstaller --onefile --name hexa-assistant
           --add-data "back_end/responses.json:back_end"
           --add-data "front_end/ascii_art:front_end/ascii_art"
-          --collect-data pyfiglet
+          --collect-all pyfiglet
           main.py
 
       - name: Smoke test
